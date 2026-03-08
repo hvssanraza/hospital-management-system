@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prescription</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+        }
+        h1 {
+            text-align: center;
+        }
+        .details p {
+            margin: 8px 0;
+        }
+        .qr-code {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .qr-code img {
+            width: 200px;
+            height: 200px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Prescription Details</h1>
+        <div class="details">
+            <p><strong>Prescription ID:</strong> {{ prescription.id }}</p>
+            <p><strong>Patient ID:</strong> {{ prescription.patient_id }}</p>
+            <p><strong>Doctor ID:</strong> {{ prescription.doctor_id }}</p>
+            <p><strong>Diagnosis:</strong> {{ prescription.diagnosis }}</p>
+            <p><strong>Medicines:</strong> {{ prescription.medicines }}</p>
+            <p><strong>Tests:</strong> {{ prescription.tests }}</p>
+        </div>
+        <div class="qr-code">
+            <p><strong>Scan QR Code:</strong></p>
+            <img src="/qr_codes/prescription_{{ prescription.id }}.png" alt="QR Code">
+        </div>
+    </div>
+</body>
+</html>
